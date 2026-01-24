@@ -12,6 +12,8 @@ import { ScrollReveal } from "@/components/scroll/ScrollReveal";
 import { ScrollProgress } from "@/components/scroll/ScrollProgress";
 import { ParallaxText } from "@/components/scroll/ParallaxText";
 
+
+
 const techStack = [
   {
     icon: <Cpu className="w-6 h-6" />,
@@ -57,98 +59,104 @@ export default function Index() {
     <Layout>
       <ScrollProgress />
       
-      {/* Hero Section with 3D Background */}
-      <section ref={heroRef} className="relative min-h-screen flex items-center overflow-hidden">
-        {/* 3D Background */}
-        <Scene3D variant="combined" className="opacity-40" />
-        
-        {/* Gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/40 to-background pointer-events-none" />
+{/* Hero Section with 3D Background */}
+    <section
+      id="hero"
+      ref={heroRef}
+      className="relative min-h-screen flex items-center overflow-hidden"
+    >
+  {/* 3D Neural Background (does NOT affect layout) */}
+  
 
-        {/* Hero Content */}
-        <motion.div 
-          style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}
-          className="container mx-auto px-6 relative z-10"
-        >
-          <motion.div
-            initial={{ opacity: 0, y: 60 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
-            className="max-w-4xl"
-          >
-            <motion.span 
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-block text-foreground/60 text-sm font-medium uppercase tracking-widest mb-6 border border-foreground/20 px-4 py-2 rounded-full backdrop-blur-sm"
-            >
-              Advanced Photonic Quantum-Neural AI
-            </motion.span>
-            
-            <motion.h1 
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
-              className="text-4xl md:text-5xl lg:text-7xl font-bold text-foreground leading-tight mb-8"
-            >
-              Engineering{" "}
-              <span className="relative">
-                <span className="gradient-text">Quantum-Native</span>
-                <motion.span 
-                  className="absolute -bottom-2 left-0 right-0 h-1 bg-foreground/20 rounded-full"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ delay: 0.8, duration: 0.6 }}
-                />
-              </span>{" "}
-              Intelligence on Photonic Hardware
-            </motion.h1>
-            
-            <motion.p 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.7 }}
-              className="text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed"
-            >
-              A research-driven initiative building foundational quantum AI systems 
-              through rigorous hardware-software co-design on photonic architectures.
-            </motion.p>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.5 }}
-              className="flex flex-wrap gap-4"
-            >
-              <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 px-8 group">
-                <Link to="/technology">
-                  Explore the Architecture
-                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="border-foreground/30 hover:bg-foreground/10 px-8">
-                <Link to="/docs">View Documentation</Link>
-              </Button>
-            </motion.div>
-          </motion.div>
-        </motion.div>
+  {/* Gradient overlays */}
+  {/* <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/30 to-transparent pointer-events-none z-0" /> */}
 
-        {/* Scroll indicator */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <motion.div 
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            className="w-6 h-10 border-2 border-foreground/30 rounded-full flex justify-center pt-2"
-          >
-            <motion.div className="w-1 h-2 bg-foreground/50 rounded-full" />
-          </motion.div>
-        </motion.div>
-      </section>
+
+  {/* Hero Content (this defines height) */}
+  <motion.div
+    style={{ y: heroY, opacity: heroOpacity, scale: heroScale }}
+    className="container mx-auto px-6 relative z-10"
+  >
+    <motion.div
+      initial={{ opacity: 0, y: 60 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, ease: [0.25, 0.1, 0.25, 1] }}
+      className="max-w-4xl"
+    >
+      <motion.span
+        initial={{ opacity: 0, scale: 0.9 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.2, duration: 0.6 }}
+        className="inline-block text-foreground/60 text-sm font-medium uppercase tracking-widest mb-6 border border-foreground/20 px-4 py-2 rounded-full backdrop-blur-sm"
+      >
+        Advanced Photonic Quantum-Neural AI
+      </motion.span>
+
+      <motion.h1
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.3, duration: 0.8 }}
+        className="text-4xl md:text-5xl lg:text-7xl font-bold text-foreground leading-tight mb-8"
+      >
+        Engineering{" "}
+        <span className="relative">
+          <span className="gradient-text">Quantum-Native</span>
+          <motion.span
+            className="absolute -bottom-2 left-0 right-0 h-1 bg-foreground/20 rounded-full"
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ delay: 0.8, duration: 0.6 }}
+          />
+        </span>{" "}
+        Intelligence on Photonic Hardware
+      </motion.h1>
+
+      <motion.p
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.5, duration: 0.7 }}
+        className="text-xl text-muted-foreground max-w-2xl mb-10 leading-relaxed"
+      >
+        A research-driven initiative building foundational quantum AI systems
+        through rigorous hardware–software co-design on photonic architectures.
+      </motion.p>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7, duration: 0.5 }}
+        className="flex flex-wrap gap-4"
+      >
+        <Button asChild size="lg" className="bg-foreground text-background hover:bg-foreground/90 px-8 group">
+          <Link to="/technology">
+            Explore the Architecture
+            <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </Button>
+        <Button asChild variant="outline" size="lg" className="border-foreground/30 hover:bg-foreground/10 px-8">
+          <Link to="/docs">View Documentation</Link>
+        </Button>
+      </motion.div>
+    </motion.div>
+  </motion.div>
+
+  {/* Scroll indicator */}
+  <motion.div
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ delay: 1.5 }}
+    className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10"
+  >
+    <motion.div
+      animate={{ y: [0, 10, 0] }}
+      transition={{ duration: 2, repeat: Infinity }}
+      className="w-6 h-10 border-2 border-foreground/30 rounded-full flex justify-center pt-2"
+    >
+      <motion.div className="w-1 h-2 bg-foreground/50 rounded-full" />
+    </motion.div>
+  </motion.div>
+</section>
+
 
       {/* Parallax Text Divider */}
       <ParallaxText baseVelocity={3}>QUANTUM • PHOTONIC • NEURAL • AI •</ParallaxText>
