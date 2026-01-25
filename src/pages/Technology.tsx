@@ -5,6 +5,7 @@ import { Section, SectionHeader } from "@/components/ui/section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { QuantumCircuit } from "@/components/animations/QuantumCircuit";
 import { NeuralNetwork } from "@/components/animations/NeuralNetwork";
+import PhotonicChipSection from "@/components/technology/PhotonicChipSection";
 
 const technologies = [
   {
@@ -148,6 +149,14 @@ export default function Technology() {
           </div>
         </div>
       </Section>
+
+
+        {/* Full-screen Photonic Chip Explainer */}
+        {/* Photonic Chip Fullscreen Section */}
+        <div className="relative z-0">
+          <PhotonicChipSection />
+        </div>
+
 
       {/* Technology Deep Dives */}
       <Section>

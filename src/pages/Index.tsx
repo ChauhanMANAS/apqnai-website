@@ -11,6 +11,7 @@ import { ScrollSection } from "@/components/scroll/ScrollSection";
 import { ScrollReveal } from "@/components/scroll/ScrollReveal";
 import { ScrollProgress } from "@/components/scroll/ScrollProgress";
 import { ParallaxText } from "@/components/scroll/ParallaxText";
+import { PhotonicChipScroll } from "@/components/3d/PhotonicChipScroll";
 
 
 
@@ -198,11 +199,18 @@ export default function Index() {
               </div>
             </ScrollReveal>
             
-            <ScrollReveal direction="right" delay={0.4}>
+            {/* <ScrollReveal direction="right" delay={0.4}>
               <div className="relative h-80 rounded-xl overflow-hidden border border-border bg-card/30 backdrop-blur">
                 <Scene3D variant="neurons" />
               </div>
-            </ScrollReveal>
+            </ScrollReveal> */}
+            <div className="relative h-80 rounded-xl overflow-hidden border border-border bg-card/30 backdrop-blur">
+              <PhotonicChipScroll />
+            </div>
+
+
+
+
           </div>
         </div>
       </Section>
