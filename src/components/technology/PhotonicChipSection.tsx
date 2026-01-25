@@ -3,18 +3,19 @@ import { useRef, useState } from "react";
 import { useScroll, motion, useTransform, MotionValue } from "framer-motion";
 import * as THREE from "three";
 import { useGLTF } from "@react-three/drei";
+import { EffectComposer, Bloom } from "@react-three/postprocessing";
+
 
 /* ========================= */
 /* 3D CHIP EXPLOSION */
 /* ========================= */
 
-// Note: I kept your logic but matched the spacing multiplier (1.2) for the UI
 function ChipExplode({
   progress,
-  onExplodeComplete,
+  activeLayer,
 }: {
   progress: MotionValue<number>;
-  onExplodeComplete: () => void;
+  activeLayer: number | null;
 }) {
   const { nodes } = useGLTF("/models/photonic_chip.glb");
 
@@ -25,74 +26,90 @@ function ChipExplode({
     nodes.Detectors,
   ] as THREE.Mesh[];
 
-  const completed = useRef(false);
+  // Clone materials ONCE
+  const materials = useRef<THREE.MeshStandardMaterial[]>([]);
+  if (materials.current.length === 0) {
+    materials.current = layers.map((l) => {
+      const m = (l.material as THREE.MeshStandardMaterial).clone();
+      m.emissive = new THREE.Color("#000000");
+      m.emissiveIntensity = 0;
+      return m;
+    });
+  }
 
   useFrame(() => {
     const t = THREE.MathUtils.clamp(progress.get(), 0, 0.7);
 
     layers.forEach((layer, i) => {
       if (!layer) return;
-      // This logic moves index 0 (Substrate) 0 units, and index 3 (Detectors) the most
-      layer.position.y = i * t * 1.2;
-    });
 
-    if (t >= 0.7 && !completed.current) {
-      completed.current = true;
-      onExplodeComplete();
-    }
+      // Explosion spacing
+      layer.position.y = i * t * 1.2;
+
+      const mat = materials.current[i];
+      layer.material = mat;
+
+      if (activeLayer === i) {
+        // ✨ Soft photonic glow
+        mat.emissive.set("#bfe8e4"); // cyan-white
+        mat.emissiveIntensity = 0.8;
+        mat.color.setScalar(1.15);
+      } else {
+        mat.emissive.set("#000000");
+        mat.emissiveIntensity = 0;
+        mat.color.setScalar(1.0);
+      }
+    });
   });
 
   return (
     <group scale={0.55} position={[0, -0.7, 0]}>
-      {layers.map((layer, idx) => (
-        <primitive key={idx} object={layer} />
+      {layers.map((layer, i) => (
+        <primitive key={i} object={layer} />
       ))}
     </group>
   );
 }
 
 /* ========================= */
-/* ANIMATED CAPTION */
+/* CAPTION */
 /* ========================= */
 
 function Caption({
   label,
   index,
   progress,
+  setActiveLayer,
 }: {
   label: string;
   index: number;
   progress: MotionValue<number>;
+  setActiveLayer: (i: number | null) => void;
 }) {
-  /**
-   * TUNING GUIDE:
-   * 1. baseTop: Adjust this to move all labels up or down together.
-   * 2. spread: Adjust this if the labels are expanding faster/slower than the 3D layers.
-   */
-  const baseTop = 68; // Starting % from top for the bottom-most layer (Substrate)
-  const spread = 12;  // Vertical gap between labels in viewport height units
+  const baseTop = 68;
+  const spread = 12;
 
-  // We reverse the index (3 - index) because Substrate is index 0 (bottom) 
-  // but in your UI list it's at the bottom.
-  const y = useTransform(
-    progress, 
-    [0, 0.7], 
-    [`${baseTop}%`, `${baseTop - (index * spread)}%`]
+  const top = useTransform(
+    progress,
+    [0, 0.7],
+    [`${baseTop}%`, `${baseTop - index * spread}%`]
   );
 
-  const opacity = useTransform(progress, [0.2, 0.5], [0, 1]);
+  const opacity = useTransform(progress, [0.25, 0.5], [0, 1]);
 
   return (
     <motion.div
-      style={{ top: y, opacity }}
-      className="absolute right-[25%] flex items-center gap-6 -translate-y-1/2"
+      style={{ top, opacity }}
+      onMouseEnter={() => setActiveLayer(index)}
+      onMouseLeave={() => setActiveLayer(null)}
+      className="absolute right-[25%] flex items-center gap-6 -translate-y-1/2 cursor-default"
     >
       <div className="h-px w-10 bg-white/50" />
       <div className="flex flex-col">
-        <span className="text-[10px] tracking-[0.5em] uppercase text-white/40 leading-none mb-2">
+        <span className="text-[10px] tracking-[0.5em] uppercase text-white/40 mb-2">
           Layer
         </span>
-        <span className="text-lg font-semibold text-white tracking-tight leading-none">
+        <span className="text-lg font-semibold text-white">
           {label}
         </span>
       </div>
@@ -106,35 +123,55 @@ function Caption({
 
 export default function PhotonicChipSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [activeLayer, setActiveLayer] = useState<number | null>(null);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
 
-  const layerNames = ["Substrate", "Waveguides", "Modulators", "Detectors"];
+  const layers = ["Substrate", "Waveguides", "Modulators", "Detectors"];
 
   return (
     <section ref={sectionRef} className="relative h-[400vh] bg-black">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <Canvas camera={{ position: [0, 2, 7], fov: 38 }}>
-          <color attach="background" args={["#000"]} />
-          <ambientLight intensity={0.4} />
-          <directionalLight position={[6, 8, 6]} intensity={1.4} />
+      <Canvas
+        camera={{ position: [0, 2, 7], fov: 38 }}
+        gl={{ antialias: true }}
+        onCreated={({ gl }) => {
+          gl.toneMappingExposure = 1.4;
+        }}
+      >
+        <color attach="background" args={["#000"]} />
+        <ambientLight intensity={0.4} />
+        <directionalLight position={[6, 8, 6]} intensity={1.4} />
 
-          <ChipExplode 
-            progress={scrollYProgress} 
-            onExplodeComplete={() => {}} 
+        <ChipExplode
+          progress={scrollYProgress}
+          activeLayer={activeLayer}
+        />
+
+        {/* ===== STEP 6D: BLOOM ===== */}
+        <EffectComposer multisampling={0}>
+          <Bloom
+            intensity={0.05}          // subtle glow strength
+            luminanceThreshold={0.15} // only bright areas bloom
+            luminanceSmoothing={0.9}
+            radius={0.65}             // soft halo, not fog
           />
-        </Canvas>
+        </EffectComposer>
+      </Canvas>
 
-        {/* Labels dynamic container */}
-        <div className="pointer-events-none absolute inset-0">
-          {layerNames.map((name, i) => (
-            <Caption 
-              key={name} 
-              label={name} 
-              index={i} 
-              progress={scrollYProgress} 
+
+        {/* Captions */}
+        <div className="pointer-events-auto absolute inset-0">
+          {layers.map((label, i) => (
+            <Caption
+              key={label}
+              label={label}
+              index={i}
+              progress={scrollYProgress}
+              setActiveLayer={setActiveLayer}
             />
           ))}
         </div>
