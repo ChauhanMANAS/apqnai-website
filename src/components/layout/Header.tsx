@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import logo from "@/assets/apqnai-logo.svg"; // ✅ ADD LOGO IMPORT
 
 const navigation = [
   { name: "About", href: "/about" },
@@ -22,11 +23,14 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 glass border-b border-border">
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
+          
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">A</span>
-            </div>
+            <img
+              src={logo}
+              alt="APQNAI Logo"
+              className="w-10 h-10 object-contain"
+            />
             <span className="text-xl font-semibold text-foreground tracking-tight">
               APQNAI
             </span>
@@ -52,7 +56,11 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-4">
-            <Button asChild variant="outline" className="border-primary/50 text-primary hover:bg-primary/10">
+            <Button
+              asChild
+              variant="outline"
+              className="border-primary/50 text-primary hover:bg-primary/10"
+            >
               <Link to="/docs">View Documentation</Link>
             </Button>
           </div>
@@ -62,8 +70,13 @@ export function Header() {
             type="button"
             className="lg:hidden p-2 text-muted-foreground hover:text-foreground"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {mobileMenuOpen ? (
+              <X className="h-6 w-6" />
+            ) : (
+              <Menu className="h-6 w-6" />
+            )}
           </button>
         </div>
 
@@ -86,8 +99,18 @@ export function Header() {
                   {item.name}
                 </Link>
               ))}
-              <Button asChild variant="outline" className="mt-2 border-primary/50 text-primary hover:bg-primary/10">
-                <Link to="/docs" onClick={() => setMobileMenuOpen(false)}>View Documentation</Link>
+
+              <Button
+                asChild
+                variant="outline"
+                className="mt-2 border-primary/50 text-primary hover:bg-primary/10"
+              >
+                <Link
+                  to="/docs"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  View Documentation
+                </Link>
               </Button>
             </div>
           </div>
