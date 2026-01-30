@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logo from "@/assets/apqnai-logo.svg"; // ✅ ADD LOGO IMPORT
 
 const footerLinks = {
   platform: [
@@ -25,14 +26,17 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="md:col-span-1">
-            <Link to="/" className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-lg">A</span>
-              </div>
-              <span className="text-xl font-semibold text-foreground tracking-tight">
-                APQNAI
-              </span>
-            </Link>
+            {/* Logo */}
+          <Link to="/" className="flex items-center gap-3 group">
+            <img
+              src={logo}
+              alt="APQNAI Logo"
+              className="w-10 h-10 object-contain"
+            />
+            <span className="text-xl font-semibold text-foreground tracking-tight">
+              APQNAI
+            </span>
+          </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
               Engineering quantum-native intelligence on photonic hardware.
             </p>

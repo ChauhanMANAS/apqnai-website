@@ -86,7 +86,6 @@
 // }
 
 
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -110,8 +109,6 @@ const queryClient = new QueryClient();
 
 function AppContent() {
   const { isReady } = useLoader();
-
-  // App remains null until the loader is finished
   if (!isReady) return null;
 
   return (
